@@ -1,3 +1,14 @@
+Version 0.9.3 released 30-Nov-2026
+- synthetic parameters are marked as derived (data source DERIVED)
+- the OL code is no longer added to the long description of synthetic parameters
+- better error message when a synthetic parameter file is empty
+
+Version 0.9.2 released 13-Nov-2026
+- fixed the encoding of absolute time (PTC=9) command arguments: CUC fine bytes are now binary fractions of a second instead of milliseconds
+- PUS1 verifier: stages not requested in the command ack flags are skipped instead of timing out
+- PUS1 verifier: non-PUS1 packets are ignored; before, a packet such as TM(5,8) received after the TM(1,1) could cause a false verification failure
+- release artifacts are published to maven.yamcs.org in addition to Maven Central
+
 Version 0.9.1 released 17-Oct-2026
 - requires Yamcs 5.13.7
 - PCF_DESCR2 and CPC_DESCR2 are used as long description of parameters and command arguments

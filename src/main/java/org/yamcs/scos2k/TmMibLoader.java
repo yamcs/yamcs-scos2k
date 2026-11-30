@@ -454,7 +454,6 @@ public abstract class TmMibLoader extends BaseMibLoader {
             if (olCode.isBlank()) {
                 throw new MibLoadException(ctx, "Empty synthetic file " + f);
             }
-            outpara.setLongDescription("```\n" + olCode + "\n```");
             OLParser parser = new OLParser(new StringReader(olCode));
             code = parser.generateCodeStandalone(mp.name(), name -> {
                 MibParameter mibp = parameters.get(name);
@@ -516,6 +515,9 @@ public abstract class TmMibLoader extends BaseMibLoader {
             p.setShortDescription(mp.pcf.descr);
             p.setLongDescription(mp.pcf.descr2);
             p.setParameterType(mp.ptype);
+            if (mp.isSynthetic()) {
+                p.setDataSource(DataSource.DERIVED);
+            }
             if (mp.pcf.pid != -1) {
                 p.addAlias(OB_PID_NAMESPACE, Long.toString(mp.pcf.pid));
             }
