@@ -1,3 +1,7 @@
+Unreleased
+- added an option strict (default false) to stop the loading at the first MIB inconsistency instead of logging a warning
+- report parameters with PCF_CATEG=N whose PCF_CURTX is a textual calibration or is not defined
+
 Version 0.9.3 released 30-Nov-2026
 - synthetic parameters are marked as derived (data source DERIVED)
 - the OL code is no longer added to the long description of synthetic parameters

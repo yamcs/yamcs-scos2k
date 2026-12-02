@@ -39,6 +39,9 @@ epoch (string)
 tcoService (string)
 	**Required** if epoch = TCO. The name of the time correlation service; it has to be defined in Yamcs service list.
 
+strict (boolean)
+    if true, inconsistencies in the MIB (for example a parameter referring to a calibration that does not exist) cause the loading to stop at the first one. If false, they are logged as warnings and the loading continues. Some errors, such as missing mandatory fields, always stop the loading. Default: false
+
 TC Options
 ----------
 These options are specified under the TC keyword

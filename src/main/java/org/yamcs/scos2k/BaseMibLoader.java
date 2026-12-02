@@ -72,6 +72,7 @@ public abstract class BaseMibLoader extends AbstractFileLoader {
     public BaseMibLoader(YConfiguration config) throws ConfigurationException {
         super(config.getString("path"));
 
+        conf.strict = config.getBoolean("strict", false);
         conf.generatePusNamespace = config.getBoolean("generatePusNamespace", true);
         ssName = config.getString("spaceSystemName", "MIB");
         String epoch = config.getString("epoch", "1970-01-01T00:00:00");

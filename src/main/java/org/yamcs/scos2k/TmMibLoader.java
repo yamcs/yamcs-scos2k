@@ -605,6 +605,14 @@ public abstract class TmMibLoader extends BaseMibLoader {
                 Calibrator calib = getNumericCalibrator(mp.pcf.curtx);
                 if (calib != null) {
                     encoding.setDefaultCalibrator(calib);
+                } else if (mp.pcf.curtx != null) {
+                    if (enumerations.containsKey(mp.pcf.curtx) || enumerationRanges.containsKey(mp.pcf.curtx)) {
+                        error(new MibLoadException(ctx, "Textual calibration '" + mp.pcf.curtx + "' used for parameter "
+                                + mp.name() + " with PCF_CATEG=N (should be S)"));
+                    } else {
+                        error(new MibLoadException(ctx, "Calibration '" + mp.pcf.curtx + "' for parameter "
+                                + mp.name() + " not found in CAF, MCF or LGF files"));
+                    }
                 }
                 return ptype;
             }
